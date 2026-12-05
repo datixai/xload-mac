@@ -1,0 +1,45 @@
+name: Test and build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    runs-on: macos-latest          # Apple Silicon (M1 and newer)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python packages
+        run: python3 -m pip install -r requirements.txt pyinstaller
+      - name: Smoke test (download, resume, checksum, window)
+        run: python3 tests/smoke_test.py
+      - name: Build Xload.app and .dmg
+        run: sh packaging/build_mac.sh
+      - name: Test the built app starts
+        run: |
+          dist/Xload.app/Contents/MacOS/Xload --portable &
+          pid=$!
+          sleep 10
+          kill -0 $pid          # fails the step if the app already crashed
+          kill $pid
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xload-mac
+          path: dist/*.dmg
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/*.dmg \
+            --title "Xload for Mac ${GITHUB_REF_NAME}" \
+            --notes "Free and open source download manager for macOS (Apple Silicon). Developed by Datix AI (https://datixai.com). Open the .dmg and drag Xload into Applications. The first time, right-click Xload and choose Open (the app is not signed with a paid Apple certificate)."

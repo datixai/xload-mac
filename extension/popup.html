@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Xload</title>
+<style>
+ body{font:13px "Segoe UI",sans-serif;width:260px;margin:12px;color:#1a202c}
+ h1{font-size:15px;margin:0 0 8px}
+ label{display:block;margin:8px 0}
+ input[type=number]{width:70px}
+ #st{font-weight:600}
+ .on{color:#2f855a}.off{color:#c53030}
+ small{color:#718096}
+ a{color:#2b6cb0;font-weight:600;text-decoration:none}
+</style></head>
+<body>
+<h1>Xload</h1>
+<div>App status: <span id="st">checking...</span></div>
+<label><input type="checkbox" id="takeover"> Catch browser downloads</label>
+<label>Ignore files smaller than <input type="number" id="min" min="0"> KB</label>
+<label>App port <input type="number" id="port" min="1024" max="65000"></label>
+<small><a href="https://datixai.com" target="_blank" rel="noopener">Developed by Datix AI</a></small>
+<script src="popup.js"></script>
+</body></html>
