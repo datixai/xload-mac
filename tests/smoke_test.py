@@ -116,6 +116,24 @@ try:
 except Exception as e:                               # noqa: BLE001
     check("window opens and closes", False, repr(e))
 
+# security: file names cannot leave the download folder, bridge refuses other hosts
+from xload.engine import Download as _D
+d = _D("http://x/y", str(TMP), filename="..\..\Startup\evil.bat")
+check("unsafe file name is cleaned", Path(d.path).parent == TMP, d.filename)
+import http.client, json as _json, queue as _queue
+from xload.server import start_server
+class _M:
+    events = _queue.Queue()
+bsrv = start_server(_M(), 18771)
+def _post(host):
+    c = http.client.HTTPConnection("127.0.0.1", 18771, timeout=5)
+    c.request("POST", "/add", _json.dumps({"url": "http://x/a.zip"}),
+              {"Host": host, "X-Xload": "1", "Content-Type": "application/json"})
+    return c.getresponse().status
+check("bridge accepts 127.0.0.1", _post("127.0.0.1:18771") == 200)
+check("bridge refuses other host (DNS rebinding)", _post("evil.example:18771") == 403)
+bsrv.shutdown()
+
 srv.shutdown()
 print("\nAll passed" if not failures else f"\n{len(failures)} failed: {failures}")
 sys.exit(1 if failures else 0)

@@ -50,3 +50,4 @@ tests/        smoke_test.py
 ## Progress log
 - 2026-12-06: Project created from the Windows Xload core made cross-platform; packaging and CI added; pushed to GitHub (public).
 - 2026-12-06: v1.1.0 released. Privacy pass: removed location, PC and local folder notes from this file; no keys, tokens or user paths in the repo.
+- 2026-12-06: Security audit (docs/security in datixai/xload). Fixed local bridge Host check (DNS rebinding) and file name cleaning (path traversal). Next: release v1.1.1.

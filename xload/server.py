@@ -22,7 +22,13 @@ def start_server(manager, port):
             self.end_headers()
             self.wfile.write(body)
 
+        def _host_ok(self):
+            # Blocks DNS rebinding: a web page on another name cannot pass this.
+            return self.headers.get("Host", "") in (f"127.0.0.1:{port}", f"localhost:{port}")
+
         def do_GET(self):
+            if not self._host_ok():
+                return self._reply(403, {"ok": False})
             if self.path == "/ping":
                 self._reply(200, {"app": "Xload", "ok": True})
             else:
@@ -32,7 +38,7 @@ def start_server(manager, port):
             self._reply(403, {"ok": False})
 
         def do_POST(self):
-            if self.headers.get("X-Xload") != "1" or self.path not in ("/add", "/show"):
+            if not self._host_ok() or self.headers.get("X-Xload") != "1" or self.path not in ("/add", "/show"):
                 return self._reply(403, {"ok": False})
             if self.path == "/show":
                 manager.events.put(("show", None))

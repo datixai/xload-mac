@@ -197,7 +197,7 @@ class Download:
         self.id = opts.get("id") or uuid.uuid4().hex[:12]
         self.url = url
         self.folder = folder
-        self.filename = filename or name_from_url(url)
+        self.filename = safe_name(filename) if filename else name_from_url(url)
         self.name_locked = bool(filename) or opts.get("name_locked", False)
         self.size = opts.get("size", -1)
         self.resumable = opts.get("resumable", False)
