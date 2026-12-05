@@ -1,5 +1,5 @@
 """Xload: a free, open source, multi-connection download manager. Developed by Datix AI."""
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 CREDIT = "Developed by Datix AI"
 WEBSITE = "https://datixai.com"
 REPO_URL = "https://github.com/datixai/xload"

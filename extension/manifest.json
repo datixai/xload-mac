@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Xload Integration",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Send links and browser downloads to the free Xload download manager. Developed by Datix AI (datixai.com).",
   "permissions": [
     "contextMenus",
