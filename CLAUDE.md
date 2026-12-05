@@ -4,7 +4,7 @@ Context file for Claude on any PC. Read this first. Update "Status", "Next steps
 
 ## What the project is
 macOS version of Xload, the free multi-connection download manager.
-Part of the Xload family: Windows (D:/xload, datixai/xload), Mac (D:/xload-mac), Linux (D:/xload-linux), Android (D:/xload-android). Own Datix AI product, free and open source (MIT), public on GitHub.
+Part of the Xload family: Windows (datixai/xload), Mac (this), Linux (datixai/xload-linux), Android (datixai/xload-android). Own Datix AI product, free and open source (MIT), public on GitHub.
 
 ## Status (2026-12-06)
 - Done: first release, built and tested by GitHub Actions on every push; release files are published on tags (v*).
@@ -13,7 +13,7 @@ Part of the Xload family: Windows (D:/xload, datixai/xload), Mac (D:/xload-mac),
 ## Key decisions
 1. Free and open source (MIT). No ads, no pop-ups, no tracking, no paid tier.
 2. Every app shows "Developed by Datix AI", which opens https://datixai.com when clicked.
-3. No local build tools on the owner's PC, so builds run on GitHub Actions.
+3. Builds run on GitHub Actions.
 
 ## Folder structure
 ```
@@ -45,7 +45,8 @@ tests/        smoke_test.py
 - Keep this project's files only in this folder.
 - Git: commit as the local identity, no Claude attribution, ask before every push.
 - Keep the "Developed by Datix AI" credit linked to https://datixai.com.
-- The Python package xload/ is shared with D:/xload (Windows). Change it there first, run tests/smoke_test.py, then copy it here.
+- The Python package xload/ is shared with the Windows repo (datixai/xload). Change it there first, run tests/smoke_test.py, then copy it here.
 
 ## Progress log
 - 2026-12-06: Project created from the Windows Xload core made cross-platform; packaging and CI added; pushed to GitHub (public).
+- 2026-12-06: v1.1.0 released. Privacy pass: removed location, PC and local folder notes from this file; no keys, tokens or user paths in the repo.
